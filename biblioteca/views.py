@@ -3,7 +3,6 @@ from django.db.models import Count
 from django.urls import reverse_lazy
 from django.utils import timezone
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
-
 from .forms import EmprestimoForm, LivroForm
 from .models import Emprestimo, Livro
 

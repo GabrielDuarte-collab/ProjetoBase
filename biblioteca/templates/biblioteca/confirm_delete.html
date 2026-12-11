@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Confirmar exclusão{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-8 col-lg-6">
+    <div class="card border-danger">
+      <div class="card-body">
+        <h1 class="h4">Confirmar exclusão</h1>
+        <p>Excluir <strong>{{ object }}</strong>? Essa ação não pode ser desfeita.</p>
+        {% with total=object.emprestimo_set.count %}
+          {% if total %}
+            <div class="alert alert-warning">Empréstimos deste livro que também serão excluídos: {{ total }}</div>
+          {% endif %}
+        {% endwith %}
+        <form method="post">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger">Excluir</button>
+          <a class="btn btn-outline-secondary" href="{{ view.success_url }}">Cancelar</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Empréstimos{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Empréstimos</h1>
+  <div>
+    {% if request.GET.livro %}
+      <a class="btn btn-outline-secondary" href="{% url 'biblioteca:emprestimo_list' %}">Ver todos</a>
+    {% endif %}
+    <a class="btn btn-primary" href="{% url 'biblioteca:emprestimo_create' %}">Novo empréstimo</a>
+  </div>
+</div>
+<div class="table-responsive">
+  <table class="table table-striped table-hover align-middle">
+    <thead>
+      <tr><th>Livro</th><th>Leitor</th><th>Data</th><th>Situação</th><th class="text-end">Ações</th></tr>
+    </thead>
+    <tbody>
+      {% for emprestimo in object_list %}
+        <tr>
+          <td>{{ emprestimo.livro.titulo }}</td>
+          <td>{{ emprestimo.leitor }}</td>
+          <td>{{ emprestimo.data_emprestimo|date:"d/m/Y" }}</td>
+          <td>
+            {% if emprestimo.devolvido %}
+              <span class="badge text-bg-success">Devolvido</span>
+            {% else %}
+              <span class="badge text-bg-warning">Emprestado</span>
+            {% endif %}
+          </td>
+          <td class="text-end text-nowrap">
+            <a class="btn btn-sm btn-outline-primary" href="{% url 'biblioteca:emprestimo_update' emprestimo.pk %}">Editar</a>
+            <a class="btn btn-sm btn-outline-danger" href="{% url 'biblioteca:emprestimo_delete' emprestimo.pk %}">Excluir</a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5" class="text-center text-muted">Nenhum empréstimo registrado.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
