@@ -126,3 +126,6 @@ MAILERS = {
         "BACKEND": "django.core.mail.backends.console.EmailBackend",
     },
 }
+
+LANGUAGE_CODE = "pt-br"
+CSRF_TRUSTED_ORIGINS = ["https://*.app.github.dev", "https://localhost:8000"]
